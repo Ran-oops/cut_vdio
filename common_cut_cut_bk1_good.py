@@ -15,7 +15,10 @@ def read_original_video_keyword(worddict):
 
         # 加载视频和字幕文件
         video = VideoFileClip(video_path)
-        subtitles = pysrt.open(srt_path, encoding='gbk')
+        try:
+            subtitles = pysrt.open(srt_path, encoding='gbk')
+        except:
+            subtitles = pysrt.open(srt_path, encoding='utf-8')
 
         # 查找包含关键词的字幕
         for subtitle in subtitles:
@@ -28,14 +31,13 @@ def read_original_video_keyword(worddict):
                 print(f"Clip from {start_time} to {end_time}")
 
                 # 剪辑包含关键词的片段
+                timestamp1 = datetime.now().strftime("%H%M%S")
                 clip = video.subclip(start_time, end_time)
-                without_movie_path = os.path.join(output_path, f"{keyword}.mp4")
+                without_movie_path = os.path.join(output_path, f"{keyword}_{timestamp1}.mp4")
                 clip.write_videofile(without_movie_path)
 
                 # 生成包含关键词片段的SRT文件
-                clip_srt_path = os.path.join(output_path, f"{keyword}.srt")
-                clip_start_time = timedelta(hours=subtitle.start.hours, minutes=subtitle.start.minutes,
-                                            seconds=subtitle.start.seconds, milliseconds=subtitle.start.milliseconds)
+                clip_srt_path = os.path.join(output_path, f"{keyword}_{timestamp1}.srt")
 
                 # Adjusted subtitles for the new clip
                 with open(clip_srt_path, 'w', encoding='utf-8') as f:
@@ -44,20 +46,22 @@ def read_original_video_keyword(worddict):
                     f.write(f"1\n{start} --> {end}\n{subtitle.text}\n")
 
                 # 使用ffmpeg将字幕嵌入视频
-                timesytamp = datetime.now().strftime("%H%M%S")
-                final_output_path = os.path.join(output_path, f"{keyword}_{timesytamp}.mp4")
-                os.system(f'ffmpeg -i "{without_movie_path}" -vf subtitles="{clip_srt_path}" "{final_output_path}"')
+                # timesytamp = datetime.now().strftime("%H%M%S")
+                # final_output_path = os.path.join(output_path, f"{keyword}_{timesytamp}.mp4")
+                # os.system(f'ffmpeg -i "{without_movie_path}" -vf subtitles="{clip_srt_path}" "{final_output_path}"')
 
                 # Clean up temporary files
-                os.remove(without_movie_path)
-                os.remove(clip_srt_path)
-                break
+                # os.remove(without_movie_path)
+                # os.remove(clip_srt_path)
+                # break
 
 if __name__ == '__main__':
     # worddict = {'S03E23': 'conquer', 'S09E16': 'economy', 'S07E04': 'lame', 'S08E09': 'lame'}
-    # worddict = {'S03E23': 'conquer', 'S09E16': 'economy'}
+    # worddict = {'S03E23': 'conquer', 'S09E16': 'economy', 'S08E06': 'temper'}
+    worddict = {'S09E16': 'Are you okay with that'}
+    # worddict = {'S08E06': 'temper'}
     # worddict = {'S07E04': 'lame'}
-    worddict = {'S03E01': 'intimate'}
+    # worddict = {'S03E01': 'intimate'}
     start_time = datetime.now()
     print(f"start_time=={start_time}")
     read_original_video_keyword(worddict)
