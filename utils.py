@@ -122,12 +122,12 @@ def combine_text_video_together(video_path, top_text, bottom_text1, bottom_text,
     bottom_text1 = bottom_text1
     bottom_text = bottom_text
     bottom_text1_clip = TextClip(bottom_text1, fontsize=50, color='black', stroke_color="white", stroke_width=1,
-                                 font='C:/Windows/Fonts/micross.ttf', size=(final_width, 300))
+                                 font='C:/Windows/Fonts/micross.ttf', size=(final_width, 320))
     bottom_text1_clip = bottom_text1_clip.set_position(('center', 1270)).set_duration(duration)
 
     bottom_text_clip = TextClip(bottom_text, fontsize=50, color='black', stroke_color="white", stroke_width=1,
                                 font='C:/Windows/Fonts/simhei.ttf', size=(final_width, 320))
-    bottom_text_clip = bottom_text_clip.set_position(('center', 1385)).set_duration(duration)
+    bottom_text_clip = bottom_text_clip.set_position(('center', 1415)).set_duration(duration)
 
     final_video = CompositeVideoClip(
         [background_color, scaled_video, top_text_clip, bottom_text_clip, bottom_text1_clip])
@@ -135,9 +135,24 @@ def combine_text_video_together(video_path, top_text, bottom_text1, bottom_text,
 
 
 
+# def concatenate_multiple_videos(video_list, final_video_path):
+#     to_concatenate_clips = [VideoFileClip(i) for i in video_list]
+#     final_clips = concatenate_videoclips(to_concatenate_clips)
+#     final_clips.write_videofile(final_video_path)
+
 def concatenate_multiple_videos(video_list, final_video_path):
+    # 读取所有视频文件
     to_concatenate_clips = [VideoFileClip(i) for i in video_list]
-    final_clips = concatenate_videoclips(to_concatenate_clips)
-    final_clips.write_videofile(final_video_path)
+
+    # 确保所有视频的帧率一致
+    fps = to_concatenate_clips[0].fps
+    for clip in to_concatenate_clips:
+        clip = clip.set_fps(fps)
+
+    # 拼接视频片段
+    final_clips = concatenate_videoclips(to_concatenate_clips, method='compose')
+
+    # 输出最终视频，使用合理的编码设置
+    final_clips.write_videofile(final_video_path, codec='libx264', fps=fps, preset='slow')
 
 

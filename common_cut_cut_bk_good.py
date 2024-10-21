@@ -4,6 +4,7 @@ import pysrt
 from datetime import timedelta, datetime
 from utils import *
 import glob
+import shutil
 
 def format_time(time):
     return str(time)[:-3].replace('.', ',')  # Remove milliseconds and replace '.' with ','
@@ -21,6 +22,14 @@ def read_original_video_keyword(worddict):
             print(f"文件夹 '{output_path}' 已创建。")
         else:
             print(f"文件夹 '{output_path}' 已存在。")
+            # files_and_folders = os.listdir(output_path)
+            # if os.listdir(output_path):
+            #     for item in files_and_folders:
+            #         item_path = os.path.join(output_path, item)
+            #         if os.path.isfile(item_path) or os.path.islink(item_path):
+            #             os.unlink(item_path)  # 删除文件或链接
+            #         elif os.path.isdir(item_path):
+            #             shutil.rmtree(item_path)  # 删除子文件夹及其内容
 
         # 加载视频和字幕文件
         video = VideoFileClip(video_path)
@@ -66,19 +75,37 @@ def read_original_video_keyword(worddict):
         video.close()  # 关闭视频文件释放资源
 
 if __name__ == '__main__':
-    # worddict = {'S03E23': 'conquer', 'S09E16': 'economy', 'S07E04': 'lame', 'S08E09': 'lame'}
-    # worddict = {'S03E23': 'conquer', 'S09E16': 'economy', 'S08E06': 'temper'}
-    # worddict = {'S09E16': 'Are you okay with that'}
-    # worddict = {'S08E06': 'temper'}
-    worddict = {'S07E04': 'lame'}
-    # worddict = {'S03E01': 'intimate'}
-    keyword_text = {'lame': ["lame [leɪm]",
-    """ 
-    adj.瘸的，跛的，残疾的
-                       
-    妙记：我现在还很菜，很差劲，
-    请拉(la)我(me)一把 
-    """]}
+    # worddict = {'S02E03': 'sneeze', 'S03E23': 'sneeze', 'S02E03': 'broom','S02E03': 'revenge','S08E21': 'revenge'}
+    worddict = {'S02E03':'broom'}
+    keyword_text = {
+    'sneeze': ["sneeze [sniːz]",
+        """ 
+        v.打喷嚏
+        n.打喷嚏，喷嚏声
+                           
+        妙记：我要打喷嚏，
+        撕(s)你(nee)纸(ze)用一下
+        """],
+    'broom': ["broom [bruːm]",
+       """ 
+       n.扫帚
+
+       妙记：我用扫帚扫地，
+       总是不(b)如(roo)母(m)亲扫的干净
+       """],
+    'revenge': ["revenge [rɪˈvendʒ]",
+       """ 
+       n.报复，报仇；
+       v.报复，报仇；
+
+       妙记：唐僧若(re)忘(ven)记(ge)承诺，
+       就会遭到老龟弄湿经书的报复！
+       """],
+
+                    }
+
+
+
     start_time = datetime.now()
     print(f"start_generate_each video time=={start_time}")
     read_original_video_keyword(worddict)
@@ -87,7 +114,7 @@ if __name__ == '__main__':
     print(f"time_last: {end_time - start_time}" )
 
     print("start concatenate_multiple_videos")
-    for keyword in worddict.values():
+    for keyword in set(worddict.values()):
         mp4_files = glob.glob(f'./{keyword}/*.mp4')
         if len(mp4_files) >1:
             to_combine_video_path = f"./{keyword}/concated_{keyword}.mp4"
