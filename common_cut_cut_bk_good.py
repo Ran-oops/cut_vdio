@@ -2,6 +2,8 @@ import os
 from moviepy.video.io.VideoFileClip import VideoFileClip
 import pysrt
 from datetime import timedelta, datetime
+from utils import *
+import glob
 
 def format_time(time):
     return str(time)[:-3].replace('.', ',')  # Remove milliseconds and replace '.' with ','
@@ -11,7 +13,14 @@ def read_original_video_keyword(worddict):
         video_path = f"raw/{key}.mkv"
         srt_path = f"raw/{key}.srt"
         keyword = worddict[key]  # 要找的关键词
-        output_path = f"./"
+        # output_path = f"./"
+        output_path = f"./{keyword}"
+        if not os.path.exists(output_path):
+            # 如果不存在，则创建文件夹
+            os.makedirs(output_path)
+            print(f"文件夹 '{output_path}' 已创建。")
+        else:
+            print(f"文件夹 '{output_path}' 已存在。")
 
         # 加载视频和字幕文件
         video = VideoFileClip(video_path)
@@ -54,6 +63,7 @@ def read_original_video_keyword(worddict):
                 # os.remove(without_movie_path)
                 # os.remove(clip_srt_path)
                 # break
+        video.close()  # 关闭视频文件释放资源
 
 if __name__ == '__main__':
     # worddict = {'S03E23': 'conquer', 'S09E16': 'economy', 'S07E04': 'lame', 'S08E09': 'lame'}
@@ -62,9 +72,30 @@ if __name__ == '__main__':
     # worddict = {'S08E06': 'temper'}
     worddict = {'S07E04': 'lame'}
     # worddict = {'S03E01': 'intimate'}
+    keyword_text = {'lame': ["lame [leɪm]",
+    """ 
+    adj.瘸的，跛的，残疾的
+                       
+    妙记：我现在还很菜，很差劲，
+    请拉(la)我(me)一把 
+    """]}
     start_time = datetime.now()
-    print(f"start_time=={start_time}")
+    print(f"start_generate_each video time=={start_time}")
     read_original_video_keyword(worddict)
     end_time = datetime.now()
-    print(f"end_time=={end_time}")
+    print(f"end_generate_each video time=={end_time}")
     print(f"time_last: {end_time - start_time}" )
+
+    print("start concatenate_multiple_videos")
+    for keyword in worddict.values():
+        mp4_files = glob.glob(f'./{keyword}/*.mp4')
+        if len(mp4_files) >1:
+            to_combine_video_path = f"./{keyword}/concated_{keyword}.mp4"
+            concatenate_multiple_videos(mp4_files[:3], f"./{keyword}/concated_{keyword}.mp4")
+        else:
+            to_combine_video_path = mp4_files[0]
+
+        print("start combine text and video together")
+        combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword][0], keyword_text[keyword][1], f"./{keyword}/final_{keyword}.mp4")
+        print("finish combine text and video together")
+
