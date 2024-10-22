@@ -1,0 +1,100 @@
+{
+  "words": {
+    "S02E03": ["attorney"]
+  },
+  "detail": {
+    "sweep": {
+      "phonetic": "sweep [swiːp]",
+      "bottom": [
+        "v. 打扫，清除；",
+        "n. 打扫，清扫",
+        "\n妙记：是(s)位(wee)仆(p)人",
+        "打扫卫生"
+      ]
+    },
+    "faint": {
+      "phonetic": "faint [feɪnt]",
+      "bottom": [
+        "adj. 模糊的，微弱的；微小的",
+        "\n妙记：谐音为 粉他,",
+        "作为他的粉丝之一，我太微小了"
+      ]
+    },
+    "process": {
+      "phonetic": "process [ˈprɑːses]",
+      "bottom": [
+        "v.（用化学物品或机器）处理，加工",
+        "n. 步骤，程序；",
+        "\n妙记：破(p)肉(ro)塞(ce)死(ss)牙缝,",
+        "需要处理一下"
+      ]
+    },
+    "organism": {
+      "phonetic": "organism [ˈɔːrɡənɪzəm]",
+      "bottom": [
+        "n. 生物，有机体，",
+        "\n妙记：鹅(or)肝(ga)你(ni)蒸吗(sm)？",
+        "蒸着吃就不会破坏有机体"
+      ]
+    },
+    "scientific": {
+      "phonetic": "scientific [ˌsaɪənˈtɪfɪk]",
+      "bottom": [
+        "adj. 科学的，与科学有关的；",
+        "\n妙记：塞恩(scien)身体(ti)可太肥(fic)了,",
+        "要用科学的方法减肥"
+      ]
+    },
+    "gravity": {
+      "phonetic": "gravity [ˈɡrævəti]",
+      "bottom": [
+        "n. 重力，地心引力",
+        "\n妙记：拿过来(gra)我(vi）提(ty),",
+        "因为它太重了"
+      ]
+    },
+    "attorney": {
+      "phonetic": "attorney [əˈtɜːrni]",
+      "bottom": [
+        "n. 律师；代理人",
+        "\n妙记：我(a)托(ttor)你(ney)当我的律师,",
+        "帮我打赢这场官司"
+      ]
+    },
+
+    "fossil": {
+      "phonetic": "fossil [ˈfɑːs(ə)l]",
+      "bottom": [
+        "n. 化石；",
+        "adj. 化石的",
+        "\n妙记：年代久远的化石,",
+        "会发(fo)馊(ssil)吗？"
+      ]
+    },
+
+    "evolution": {
+      "phonetic": "evolution [ˌevəˈluːʃ(ə)n]",
+      "bottom": [
+        "n.进化（论）；演变",
+        "\n妙记：爱(e)我(vo)鲁(lu)迅(tion),",
+        "他带来了民族的进化"
+      ]
+    },
+    "weird": {
+      "phonetic": "weird [wɪrd]",
+      "bottom": [
+        "adj. 奇怪的",
+        "\n妙记：谐音为where的,",
+        "那个奇怪的人是从哪里来的"
+      ]
+    },
+    "virtually": {
+      "phonetic": "virtually [ˈvɜːrtʃuəli]",
+      "bottom": [
+        "adv. 事实上，",
+        "\n妙记：真是委(vir)屈(tua)你(lly)了,",
+        "事实上不是你的错"
+      ]
+    }
+  }
+}

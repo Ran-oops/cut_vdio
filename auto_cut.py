@@ -1,10 +1,16 @@
 import os
+from idlelib.iomenu import encoding
+
 from moviepy.video.io.VideoFileClip import VideoFileClip
 import pysrt
 from datetime import timedelta, datetime
+
+from pyflink import keyword
+
 from utils import *
 import glob
 import shutil
+import json
 
 def format_time(time):
     return str(time)[:-3].replace('.', ',')  # Remove milliseconds and replace '.' with ','
@@ -14,16 +20,8 @@ def read_original_video_keyword(worddict):
         video_path = f"raw/{key}.mkv"
         srt_path = f"raw/{key}.srt"
         keywords = worddict[key]  # 要找的关键词
-        # files_and_folders = os.listdir(output_path)
-        # if os.listdir(output_path):
-        #     for item in files_and_folders:
-        #         item_path = os.path.join(output_path, item)
-        #         if os.path.isfile(item_path) or os.path.islink(item_path):
-        #             os.unlink(item_path)  # 删除文件或链接
-        #         elif os.path.isdir(item_path):
-        #             shutil.rmtree(item_path)  # 删除子文件夹及其内容
         for keyword in keywords:
-            output_path = f"./{keyword}"
+            output_path = f"./output/{keyword}"
             if not os.path.exists(output_path):
                 # 如果不存在，则创建文件夹
                 os.makedirs(output_path)
@@ -76,37 +74,18 @@ def read_original_video_keyword(worddict):
         video.close()  # 关闭视频文件释放资源
 
 if __name__ == '__main__':
-    # worddict = {'S02E03': 'sneeze', 'S03E23': 'sneeze', 'S02E03': 'broom','S02E03': 'revenge','S08E21': 'revenge'}
-    worddict = {'S02E03':['broom','sneeze']}
-    # worddict = {'S02E03':['broom','sneeze'], 'S03E23':['hello', 'world']}
-    keyword_text = {
-'sneeze': ["sneeze [sniːz]",
-""" 
-v.打喷嚏
-n.打喷嚏，喷嚏声
-                   
-妙记：我要打喷嚏，
-撕(s)你(nee)纸(ze)用一下"""],
+    try:
+        with open("config.json", "r", encoding="utf-8") as file:
+            config = json.load(file)
+    except:
+        with open("config.json", "r", encoding="gbk") as file:
+            config = json.load(file)
+    # with open("config.json", "r", encoding="utf-8") as file:
+    #     config = json.load(file)
 
-'broom': ["broom [bruːm]",
-""" 
-n.扫帚
-
-妙记：我用扫帚扫地，
-总是不(b)如(roo)母(m)亲扫的干净"""],
-
-'revenge': ["revenge [rɪˈvendʒ]",
-""" 
-n.报复，报仇；
-v.报复，报仇；
-
-妙记：唐僧若(re)忘(ven)记(ge)承诺，
-就会遭到老龟弄湿经书的报复！
-"""],
-
-                    }
-
-
+    # worddict = {'S02E03':['broom','sneeze']}
+    worddict = config["words"]
+    keyword_text = config['detail']
 
     start_time = datetime.now()
     print(f"start_generate_each video time=={start_time}")
@@ -117,14 +96,17 @@ v.报复，报仇；
 
     print("start concatenate_multiple_videos")
     for keyword in [word for values in worddict.values() for word in values]:
-        mp4_files = glob.glob(f'./{keyword}/*.mp4')
+        mp4_files = glob.glob(f'./output/{keyword}/{keyword}*.mp4')
         if len(mp4_files) >1:
-            to_combine_video_path = f"./{keyword}/concated_{keyword}.mp4"
-            concatenate_multiple_videos(mp4_files[:3], f"./{keyword}/concated_{keyword}.mp4")
+            to_combine_video_path = f"./output/{keyword}/concated_{keyword}.mp4"
+            concatenate_multiple_videos(mp4_files[:3], f"./output/{keyword}/concated_{keyword}.mp4")
         else:
             to_combine_video_path = mp4_files[0]
 
+
         print("start combine text and video together")
-        combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword][0], keyword_text[keyword][1], f"./{keyword}/final_{keyword}.mp4")
+        combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword]["phonetic"], "\n".join(keyword_text[keyword]["bottom"]), f"./output/{keyword}/final_{keyword}.mp4")
         print("finish combine text and video together")
+        for file in mp4_files:
+            os.remove(file)
 
