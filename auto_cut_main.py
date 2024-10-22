@@ -5,15 +5,13 @@ from moviepy.video.io.VideoFileClip import VideoFileClip
 import pysrt
 from datetime import timedelta, datetime
 
-from pyflink import keyword
-
 from utils import *
 import glob
 import shutil
 import json
 
 def format_time(time):
-    return str(time)[:-3].replace('.', ',')  # Remove milliseconds and replace '.' with ','
+    return str(time)[:-3].replace('.', ',')
 
 def read_original_video_keyword(worddict):
     for key in worddict.keys():
@@ -28,7 +26,6 @@ def read_original_video_keyword(worddict):
                 print(f"文件夹 '{output_path}' 已创建。")
             else:
                 print(f"文件夹 '{output_path}' 已存在。")
-
 
             # 加载视频和字幕文件
             video = VideoFileClip(video_path)
@@ -62,37 +59,25 @@ def read_original_video_keyword(worddict):
                         end = format_time(timedelta(seconds=end_time - start_time))
                         f.write(f"1\n{start} --> {end}\n{subtitle.text}\n")
 
-                    # 使用ffmpeg将字幕嵌入视频
-                    # timesytamp = datetime.now().strftime("%H%M%S")
-                    # final_output_path = os.path.join(output_path, f"{keyword}_{timesytamp}.mp4")
-                    # os.system(f'ffmpeg -i "{without_movie_path}" -vf subtitles="{clip_srt_path}" "{final_output_path}"')
-
-                    # Clean up temporary files
-                    # os.remove(without_movie_path)
-                    # os.remove(clip_srt_path)
-                    # break
-        video.close()  # 关闭视频文件释放资源
+            video.close()  # 关闭视频文件释放资源
 
 if __name__ == '__main__':
+    start_time = datetime.now()
+    print(f"start generate video time=={start_time}")
     try:
         with open("config.json", "r", encoding="utf-8") as file:
             config = json.load(file)
     except:
         with open("config.json", "r", encoding="gbk") as file:
             config = json.load(file)
-    # with open("config.json", "r", encoding="utf-8") as file:
-    #     config = json.load(file)
 
-    # worddict = {'S02E03':['broom','sneeze']}
     worddict = config["words"]
     keyword_text = config['detail']
+    print(f"to generate {len([one for li in worddict.values() for one in li])}")
 
-    start_time = datetime.now()
-    print(f"start_generate_each video time=={start_time}")
     read_original_video_keyword(worddict)
     end_time = datetime.now()
-    print(f"end_generate_each video time=={end_time}")
-    print(f"time_last: {end_time - start_time}" )
+
 
     print("start concatenate_multiple_videos")
     for keyword in [word for values in worddict.values() for word in values]:
@@ -109,4 +94,7 @@ if __name__ == '__main__':
         print("finish combine text and video together")
         for file in mp4_files:
             os.remove(file)
+
+    print(f"finish generate all videos, time=={end_time}")
+    print(f"time_last: {end_time - start_time}" )
 
