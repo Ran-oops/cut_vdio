@@ -1,8 +1,217 @@
 {
   "words": {
-    "S02E03": ["attorney"]
+    "S02E19": ["loose"],
+    "S03E20": ["loose"],
+    "S06E10": ["loose"],
+    "S01E03": [],
+    "S01E05": [],
+    "S09E01": [],
+    "S10E11": [],
+    "S03E04": []
   },
   "detail": {
+    "loose": {
+      "phonetic": "Loose [lus]",
+      "bottom": [
+        "adj. 宽松的;不牢固的",
+        "vt. 释放；开船",
+        "vi. 变松；开火",
+        "\n妙记：露(loo)丝(se)",
+        "喜欢穿宽松的衣服"
+      ]
+    },
+    "stunning": {
+      "phonetic": "stunning [ˈstʌnɪŋ]",
+      "bottom": [
+        "adj. 极好的,极吸引人的,令人震惊的",
+        "\n妙记：斯(s)大(tu)林(nning)做出的贡献",
+        "是令人震惊和叹为观止的."
+      ]
+    },
+    "bonehead": {
+      "phonetic": "bonehead [ˈboʊnhed]",
+      "bottom": [
+        "n.（非正式）笨蛋，傻瓜",
+        "\n妙记：石头(bone)脑袋(head)",
+        "就是傻瓜"
+      ]
+    },
+    "predicament": {
+      "phonetic": "predicament [prɪˈdɪkəmənt]",
+      "bottom": [
+        "n. 窘况, 困境",
+        "\n妙记：我做了不对(pre)的事,陷入困境,",
+        "现在需要弟(di)帮我开(ca)门(ment)"
+      ]
+    },
+    "promote": {
+      "phonetic": "promote [prəˈmoʊt]",
+      "bottom": [
+        "v. 升职，晋升；促进，提倡",
+        "\n妙记：这辆破(pro)摩(mo)托(te),",
+        "需要促进提升下它的性能"
+      ]
+    },
+    "special": {
+      "phonetic": "special [ˈspeʃ(ə)l]",
+      "bottom": [
+        "adj. 特殊的，特别的；",
+        "n. 特色菜；特别节目；特价商品，",
+        "\n妙记：死(s)白(pe)死白的手(cial),",
+        "很特别."
+      ]
+    },
+    "laundry": {
+      "phonetic": "laundry [ˈlɔːndri]",
+      "bottom": [
+        "n. 待洗（或正在洗涤、洗完）的衣物；洗衣房",
+        "\n妙记：你喝得烂(laun)醉(dry),吐一身,",
+        "衣服我送洗衣房了."
+      ]
+    },
+    "costume": {
+      "phonetic": "costume [ˈkɑːstuːm]",
+      "bottom": [
+        "n. 服装，装束",
+        "v. 给（某人）穿上特定服装",
+        "\n妙记：穿一些特定的服装,",
+        "cos他(tu)们(me),"
+      ]
+    },
+    "canyon": {
+      "phonetic": "canyon [ˈkænjən]",
+      "bottom": [
+        "n. （两边为峭壁、谷底通常有溪流的）峡谷",
+        "\n妙记：开着卡(can)宴(yon),",
+        "在峡谷进行比赛,体验飞驰人生！"
+      ]
+    },
+    "omnipotent": {
+      "phonetic": "omnipotent [ɑːmˈnɪpətənt]",
+      "bottom": [
+        "adj. 全能的，无所不能的",
+        "\n妙记：啊(om)，你(ni)老婆(po)受伤疼(ten)的(t)",
+        "给个吻吧，那是无所不能的."
+      ]
+    },
+    "alcoholic": {
+      "phonetic": "alcoholic [ˌælkəˈhɑːlɪk]",
+      "bottom": [
+        "adj. 酒精的，含酒精的",
+        "n. 酗酒者，酒鬼",
+        "\n妙记：二(al)哥(co)喝(ho)两(li)口(c)之后，说：",
+        "这个酒喝着真得劲！"
+      ]
+    },
+    "puff": {
+      "phonetic": "puff [pʌf]",
+      "bottom": [
+        "n. 吸烟",
+        "\n妙记：泡(pu)芙(ff)配烟,",
+        "法力无边"
+      ]
+    },
+    "herd": {
+      "phonetic": "herd [hɜːrd]",
+      "bottom": [
+        "n. 兽群，畜群",
+        "\n妙记：兽群到处找喝(her)的(d),"
+      ]
+    },
+    "whimper": {
+      "phonetic": "whimper [ˈwɪmpər]",
+      "bottom": [
+        "v. 呜咽，啜泣",
+        "n. 呜咽声，啜泣声",
+        "\n妙记：又有任务委(whim)派(per)给我,",
+        "表面笑嘻嘻，其实内心在呜呜呜哭泣"
+      ]
+    },
+    "nursery": {
+      "phonetic": "nursery [ˈnɜːrsəri]",
+      "bottom": [
+        "n. 托儿所，幼儿园",
+        "adj. 幼儿教育的",
+        "\n妙记：谐音为 闹死喂,",
+        "这些幼儿园的小朋友每天都闹死了喂！"
+      ]
+    },
+    "innate": {
+      "phonetic": "innate [ɪˈneɪt]",
+      "bottom": [
+        "adj. 先天的，固有的；",
+        "\n妙记：在(in)内（na)的特性(te),",
+        "就是固有的，先天的"
+      ]
+    },
+    "vowel": {
+      "phonetic": "vowel [ˈvaʊəl]",
+      "bottom": [
+        "n. 元音",
+        "\n妙记：哇(vow)哦(el),",
+        "你已经掌握了所有元音，真厉害！"
+      ]
+    },
+    "flaw": {
+      "phonetic": "flaw [flɔː]",
+      "bottom": [
+        "n. 缺点，缺陷",
+        "\n妙记：因为它存在一些缺点,",
+        "所以才会费(f)咯(law)它！"
+      ]
+    },
+
+    "tilt": {
+      "phonetic": "tilt [tilt]",
+      "bottom": [
+        "v.（使）倾斜，（使）倾侧；",
+        "n. 倾斜，倾侧，倾斜度",
+        "\n妙记：它倾斜了,",
+        "调(til)它(t)"
+      ]
+    },
+    "nausea": {
+      "phonetic": "nausea [ˈnɔːziə]",
+      "bottom": [
+        "n. 恶心，呕吐感；",
+        "\n妙记：谐音为 脑门(nau)热(sea),",
+        "脑门太热，还带有恶心，呕吐感."
+      ]
+    },
+    "punch": {
+      "phonetic": "punch [pʌntʃ]",
+      "bottom": [
+        "v. 用拳猛击（某人或某物）",
+        "n. 一拳，一击；",
+        "\n妙记：司机用拳猛击",
+        "那个碰(pun)瓷(ch)的人"
+      ]
+    },
+    "supportive": {
+      "phonetic": "supportive [səˈpɔːrtɪv]",
+      "bottom": [
+        "adj. 支持的，拥护的，给予帮助的",
+        "\n妙记：父亲年老，为了给与父亲帮助，",
+        "木兰四(su)跑(ppor)替(ti)父(ve)！"
+      ]
+    },
+    "identical": {
+      "phonetic": "identical [aɪˈdentɪk(ə)l]",
+      "bottom": [
+        "adj. 完全相同的；同一的",
+        "\n妙记：谐音为 二蛋替考,",
+        "二蛋和我长得完全一样，可以替我考试"
+      ]
+    },
+    "pros": {
+      "phonetic": "pro [proʊ]",
+      "bottom": [
+        "n. <非正式>专业人士，职业选手",
+        "adj. <美，非正式>职业性的，专业的",
+        "\n妙记：如果预算充足，肯定要买pro系列手机,",
+        "因为更好更专业"
+      ]
+    },
     "sweep": {
       "phonetic": "sweep [swiːp]",
       "bottom": [
@@ -61,7 +270,6 @@
         "帮我打赢这场官司"
       ]
     },
-
     "fossil": {
       "phonetic": "fossil [ˈfɑːs(ə)l]",
       "bottom": [
@@ -71,7 +279,6 @@
         "会发(fo)馊(ssil)吗？"
       ]
     },
-
     "evolution": {
       "phonetic": "evolution [ˌevəˈluːʃ(ə)n]",
       "bottom": [

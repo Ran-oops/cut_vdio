@@ -16,7 +16,7 @@ def format_time(time):
 def read_original_video_keyword(worddict):
     for key in worddict.keys():
         video_path = f"raw/{key}.mkv"
-        srt_path = f"raw/{key}.srt"
+        srt_path = f"raw/srt_text/{key}.srt"
         keywords = worddict[key]  # 要找的关键词
         for keyword in keywords:
             output_path = f"./output/{keyword}"
@@ -43,6 +43,8 @@ def read_original_video_keyword(worddict):
                                          seconds=subtitle.end.seconds, milliseconds=subtitle.end.milliseconds).total_seconds()
                     print(f"Found the word '{keyword}' in subtitle: {subtitle.text}")
                     print(f"Clip from {start_time} to {end_time}")
+                    print(f"Clip from {type(start_time)} to {type(end_time)}")
+                    end_time = end_time +0.3
 
                     # 剪辑包含关键词的片段
                     timestamp1 = datetime.now().strftime("%H%M%S")
@@ -86,12 +88,12 @@ if __name__ == '__main__':
             to_combine_video_path = f"./output/{keyword}/concated_{keyword}.mp4"
             concatenate_multiple_videos(mp4_files[:3], f"./output/{keyword}/concated_{keyword}.mp4")
         else:
-            to_combine_video_path = mp4_files[0]
+            to_combine_video_path = mp4_files[0] if mp4_files else ''
 
-
-        print("start combine text and video together")
-        combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword]["phonetic"], "\n".join(keyword_text[keyword]["bottom"]), f"./output/{keyword}/final_{keyword}.mp4")
-        print("finish combine text and video together")
+        if to_combine_video_path:
+            print("start combine text and video together")
+            combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword]["phonetic"], "\n".join(keyword_text[keyword]["bottom"]), f"./output/{keyword}/final_{keyword}.mp4")
+            print("finish combine text and video together")
         for file in mp4_files:
             os.remove(file)
 
