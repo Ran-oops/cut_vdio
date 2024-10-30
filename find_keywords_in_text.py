@@ -22,10 +22,23 @@ def search_keyword_in_files(keyword_list, directory):
     return adict
 
 # 使用示例
-keyword_list = ["maid of honor"]
+keyword_list = ["blast from the past"]
 directory = r"C:\CODE\cutvideo\raw\word_srt_text"
 matches = search_keyword_in_files(keyword_list, directory)
 
 # 格式化输出字典
 formatted_matches = json.dumps(matches, indent=4, ensure_ascii=False)
-print(f"matches=={formatted_matches}")
+
+# 读取现有的config.json文件
+config_file_path = 'config.json'
+with open(config_file_path, 'r', encoding='utf-8') as config_file:
+    config_data = json.load(config_file)
+
+# 更新config.json中的words部分
+config_data["words"] = matches
+
+# 将更新后的config_data写回config.json文件
+with open(config_file_path, 'w', encoding='utf-8') as config_file:
+    json.dump(config_data, config_file, indent=4, ensure_ascii=False)
+
+print(f"Updated config.json with matches: {formatted_matches}")

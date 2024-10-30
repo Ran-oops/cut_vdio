@@ -1,8 +1,10 @@
+import json
 import os
 import random
 from moviepy.editor import VideoFileClip, concatenate_videoclips, vfx
 from scenedetect import open_video, SceneManager
 from scenedetect.detectors import ContentDetector
+from auto_cut_main import combine_text_video_together
 
 
 def detect_scenes(video_path):
@@ -31,7 +33,34 @@ def split_and_reorder_video(video_path):
     new_video = concatenate_videoclips(clips, method="compose", padding=-crossfade_duration)
 
     try:
-        new_video.write_videofile(f"processed_{os.path.basename(video_path)}", codec='libx264')
+        video_folder = os.path.basename(video_path).replace(".mp4", "")
+        tmp_folder = f"output/{video_folder}"
+        if not os.path.exists(tmp_folder):
+            # 如果不存在，则创建文件夹
+            os.makedirs(tmp_folder)
+            print(f"文件夹 '{tmp_folder}' 已创建。")
+        else:
+            print(f"文件夹 '{tmp_folder}' 已存在。")
+
+        tmp_path = f"output/{video_folder}/{os.path.basename(video_path)}"
+        new_video.write_videofile(tmp_path, codec='libx264')
+        try:
+            with open("config.json", "r", encoding="utf-8") as file:
+                config = json.load(file)
+        except:
+            with open("config.json", "r", encoding="gbk") as file:
+                config = json.load(file)
+
+
+        keyword_text = config['detail']
+
+        top_text = "英语地道表达"
+        vtype = 1
+        ori_keyword = " ".join(os.path.basename(video_path).replace(".mp4","").split("_"))
+        combine_text_video_together(vtype, tmp_path, top_text, keyword_text[ori_keyword]["phonetic"],
+                                    "\n".join(keyword_text[ori_keyword]["bottom"]),
+                                    f"output/{video_folder}/final_{os.path.basename(video_path)}")
+        print("finish combine text and video together")
     finally:
         video.close()  # Ensure resources are cleaned up
         for clip in clips:
