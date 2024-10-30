@@ -1,29 +1,18 @@
 {
   "words": {
-    "S01E02": ["chaotic"],
-    "S02E19": ["loose"],
-    "S03E20": ["loose"],
-    "S06E10": ["loose"],
-    "S03E14": ["sheer"],
-    "S08E04": ["sheer"],
-    "S02E16": ["sore"],
-    "S05E13": ["sore"],
-    "S08E06": ["sore", "comic"],
-    "S07E12": ["polish"],
-    "S06E05": ["polish"],
-    "S04E03": ["polish"],
-    "S03E17": ["comic"],
-    "S05E12": ["comic"],
-    "S01E14": ["needy"],
-    "S01E20": ["needy"],
-    "S05E15": ["tutor"],
-    "S03E24": ["fame"],
-    "S06E22": ["fame","groom"],
-    "S08E08": ["fame"],
-    "S04E20": ["groom"],
-    "S08E01": ["groom"]
+        "S01E02": [
+        "maid of honor"
+    ]
   },
   "detail": {
+    "maid of honor": {
+      "phonetic": "maid of honor",
+      "bottom": [
+        "伴娘"
+      ]
+    },
+
+
     "chaotic": {
       "phonetic": "chaotic [keɪˈɑːtɪk]",
       "bottom": [

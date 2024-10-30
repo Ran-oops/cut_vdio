@@ -15,11 +15,12 @@ def format_time(time):
 
 def read_original_video_keyword(worddict):
     for key in worddict.keys():
-        video_path = f"raw/word_videos/{key}.mkv"
-        srt_path = f"raw/word_srt_text/{key}.srt"
+        video_path = fr"D:\friends\{key[:3]}\{key}.mkv"
+        srt_path = fr"D:\friends\{key[:3]}\{key}.srt"
         keywords = worddict[key]  # 要找的关键词
         for keyword in keywords:
-            output_path = f"./output/{keyword}"
+            concated_keyword = "_".join(keyword.split(" "))
+            output_path = f"./output/{concated_keyword}"
             if not os.path.exists(output_path):
                 # 如果不存在，则创建文件夹
                 os.makedirs(output_path)
@@ -49,11 +50,11 @@ def read_original_video_keyword(worddict):
                     # 剪辑包含关键词的片段
                     timestamp1 = datetime.now().strftime("%H%M%S")
                     clip = video.subclip(start_time, end_time)
-                    without_movie_path = os.path.join(output_path, f"{keyword}_{timestamp1}.mp4")
+                    without_movie_path = os.path.join(output_path, f"{concated_keyword}_{timestamp1}.mp4")
                     clip.write_videofile(without_movie_path)
 
                     # 生成包含关键词片段的SRT文件
-                    clip_srt_path = os.path.join(output_path, f"{keyword}_{timestamp1}.srt")
+                    clip_srt_path = os.path.join(output_path, f"{concated_keyword}_{timestamp1}.srt")
 
                     # Adjusted subtitles for the new clip
                     with open(clip_srt_path, 'w', encoding='utf-8') as f:
@@ -83,6 +84,9 @@ if __name__ == '__main__':
 
     print("start concatenate_multiple_videos")
     for keyword in [word for values in worddict.values() for word in values]:
+        ori_keyword = keyword
+        splited_words = keyword.split(" ")
+        keyword = "_".join(splited_words)
         mp4_files = glob.glob(f'./output/{keyword}/{keyword}*.mp4')
         if len(mp4_files) >1:
             to_combine_video_path = f"./output/{keyword}/concated_{keyword}.mp4"
@@ -92,11 +96,19 @@ if __name__ == '__main__':
 
         if to_combine_video_path:
             print("start combine text and video together")
-            combine_text_video_together(to_combine_video_path, "速记核心单词", keyword_text[keyword]["phonetic"], "\n".join(keyword_text[keyword]["bottom"]), f"./output/{keyword}/final_{keyword}.mp4")
+            if len(splited_words)>1:
+                top_text = "英语地道表达"
+                vtype = 1
+            else:
+                top_text = "速记核心单词"
+                vtype = 0
+            combine_text_video_together(vtype, to_combine_video_path, top_text, keyword_text[ori_keyword]["phonetic"], "\n".join(keyword_text[ori_keyword]["bottom"]), f"./output/{keyword}/final_{keyword}.mp4")
             print("finish combine text and video together")
+
         for file in mp4_files:
             os.remove(file)
 
     print(f"finish generate all videos, time=={end_time}")
-    print(f"time_last: {end_time - start_time}" )
+    print(f"time_last: {end_time - start_time}")
+
 

@@ -1,5 +1,6 @@
 import os
 import re
+import json
 
 def search_keyword_in_files(keyword_list, directory):
     adict = {}
@@ -21,7 +22,10 @@ def search_keyword_in_files(keyword_list, directory):
     return adict
 
 # 使用示例
-keyword_list = ["fame", "groom"]
+keyword_list = ["maid of honor"]
 directory = r"C:\CODE\cutvideo\raw\word_srt_text"
 matches = search_keyword_in_files(keyword_list, directory)
-print(f"matches=={matches}")
+
+# 格式化输出字典
+formatted_matches = json.dumps(matches, indent=4, ensure_ascii=False)
+print(f"matches=={formatted_matches}")
