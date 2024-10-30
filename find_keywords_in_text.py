@@ -22,7 +22,7 @@ def search_keyword_in_files(keyword_list, directory):
     return adict
 
 # 使用示例
-keyword_list = ["blast from the past"]
+keyword_list = ["things change"]
 directory = r"C:\CODE\cutvideo\raw\word_srt_text"
 matches = search_keyword_in_files(keyword_list, directory)
 
