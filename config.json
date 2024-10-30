@@ -1,21 +1,110 @@
 {
   "words": {
+    "S01E02": ["chaotic"],
     "S02E19": ["loose"],
     "S03E20": ["loose"],
     "S06E10": ["loose"],
-    "S01E03": [],
-    "S01E05": [],
-    "S09E01": [],
-    "S10E11": [],
-    "S03E04": []
+    "S03E14": ["sheer"],
+    "S08E04": ["sheer"],
+    "S02E16": ["sore"],
+    "S05E13": ["sore"],
+    "S08E06": ["sore", "comic"],
+    "S07E12": ["polish"],
+    "S06E05": ["polish"],
+    "S04E03": ["polish"],
+    "S03E17": ["comic"],
+    "S05E12": ["comic"],
+    "S01E14": ["needy"],
+    "S01E20": ["needy"],
+    "S05E15": ["tutor"],
+    "S03E24": ["fame"],
+    "S06E22": ["fame","groom"],
+    "S08E08": ["fame"],
+    "S04E20": ["groom"],
+    "S08E01": ["groom"]
   },
   "detail": {
+    "chaotic": {
+      "phonetic": "chaotic [keɪˈɑːtɪk]",
+      "bottom": [
+        "adj. 混乱的，无秩序的",
+        "\n妙记：在一片混乱的吵(chao)闹声中,",
+        "他提(ti)出(c)要出去透透气"
+      ]
+    },
+    "sheer": {
+      "phonetic": "sheer [ʃɪr]",
+      "bottom": [
+        "adj. 纯粹的，完全的",
+        "\n妙记：她(she)二(er)得很纯粹"
+      ]
+    },
+    "sore": {
+      "phonetic": "sore [sɔːr]",
+      "bottom": [
+        "adj. (发炎)疼痛的",
+        "\n妙记：发烧了感觉非常(so)热(re),",
+        "身体还很疼痛。"
+      ]
+    },
+    "comic": {
+      "phonetic": "comic [ˈkɑːmɪk]",
+      "bottom": [
+        "adj. 滑稽的，好笑的",
+        "n. 喜剧演员",
+        "\n妙记：靠(co), 没(mi)课(c),我还那么",
+        "早到学校，太搞笑了"
+      ]
+    },
+    "polish": {
+      "phonetic": "polish [ˈpɑːlɪʃ]",
+      "bottom": [
+        "v. 涂指甲油,擦亮，磨光",
+        "n. 上光剂，亮光剂；抛光，擦亮",
+        "\n妙记：这本破(po)历(li)史(sh)书",
+        "被磨光了"
+      ]
+    },
+    "needy": {
+      "phonetic": "needy [ˈniːdi]",
+      "bottom": [
+        "adj. 需要关注的; 贫困的",
+        "\n妙记：我太贫困了，太缺关注了,",
+        "我需要(need)你(y)"
+      ]
+    },
+    "tutor": {
+      "phonetic": "tutor [ˈtuːtər]",
+      "bottom": [
+        "n. 家庭教师,导师",
+        "v. 指导,辅导",
+        "\n妙记：导师操碎了心,",
+        "都变秃头了！"
+      ]
+    },
+    "fame": {
+      "phonetic": "fame [feɪm]",
+      "bottom": [
+        "n. 名誉，名气",
+        "\n妙记：现在发达(fa)了我(me),",
+        "在这个地方也是很有名气的哟！"
+      ]
+    },
+    "groom": {
+      "phonetic": "groom [ɡruːm]",
+      "bottom": [
+        "n. 新郎",
+        "\n妙记：哥(g)入洞房(room)就是新郎"
+      ]
+    },
+
+
+
     "loose": {
       "phonetic": "Loose [lus]",
       "bottom": [
         "adj. 宽松的;不牢固的",
         "vt. 释放；开船",
-        "vi. 变松；开火",
         "\n妙记：露(loo)丝(se)",
         "喜欢穿宽松的衣服"
       ]

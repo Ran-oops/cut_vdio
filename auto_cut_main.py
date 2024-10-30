@@ -15,8 +15,8 @@ def format_time(time):
 
 def read_original_video_keyword(worddict):
     for key in worddict.keys():
-        video_path = f"raw/{key}.mkv"
-        srt_path = f"raw/srt_text/{key}.srt"
+        video_path = f"raw/word_videos/{key}.mkv"
+        srt_path = f"raw/word_srt_text/{key}.srt"
         keywords = worddict[key]  # 要找的关键词
         for keyword in keywords:
             output_path = f"./output/{keyword}"
