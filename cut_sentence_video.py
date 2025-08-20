@@ -24,9 +24,10 @@ def split_and_reorder_video(video_path):
         return
     random.shuffle(clips)
     # Apply crossfade effect to each clip
-    crossfade_duration = 0.1  # 1 second crossfade duration
+    crossfade_duration = 0.01  # 1 second crossfade duration
     clips = [clip.crossfadein(crossfade_duration) for clip in clips]
     new_video = concatenate_videoclips(clips, method="compose", padding=-crossfade_duration)
+    # new_video = concatenate_videoclips(clips, method="compose")
     try:
         video_folder = os.path.basename(video_path).replace(".mp4", "")
         tmp_folder = f"output/{video_folder}"
@@ -65,7 +66,7 @@ def split_and_reorder_video(video_path):
 def crop_video_vertically(video_path, output_folder):
     video = VideoFileClip(video_path)
     height = video.size[1]
-    top = height // 3  # 1/4 from the top
+    top = height // 3.5 # 1/4 from the top
     bottom = height - top  # 1/4 from the bottom
     cropped = video.crop(y1=top, y2=bottom)
 

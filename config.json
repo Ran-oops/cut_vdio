@@ -1,17 +1,238 @@
 {
     "words": {
-        "S01E03": [
-            "things change"
+        "S04E03": [
+            "generation"
         ],
-        "S05E05": [
-            "things change"
+        "S04E22": [
+            "generation"
+        ],
+        "S03E07": [
+            "betray"
+        ],
+        "S04E07": [
+            "betray"
+        ],
+        "S06E09": [
+            "betray"
+        ],
+        "S03E04": [
+            "brand"
+        ],
+        "S09E17": [
+            "brand",
+            "vocal"
+        ],
+        "S01E05": [
+            "brand"
+        ],
+        "S06E17": [
+            "kettle"
+        ],
+        "S06E07": [
+            "famine"
+        ],
+        "S09E21": [
+            "anguish"
+        ],
+        "S04E01": [
+            "truly"
+        ],
+        "S09E22": [
+            "truly"
+        ],
+        "S08E23": [
+            "truly"
+        ],
+        "S09E06": [
+            "damage"
+        ],
+        "S02E21": [
+            "damage"
+        ],
+        "S08E03": [
+            "damage"
         ]
     },
     "detail": {
+        "generation": {
+            "phonetic": "generation [ˌdʒenəˈreɪʃ(ə)n]",
+            "bottom": [
+                "n.  一代（人）",
+                "\n妙记：我们这一代人,",
+                "过着艰(ge)难(ne)人(ra)生(tion)."
+            ]
+        },
+        "betray": {
+            "phonetic": "betray [bɪˈtreɪ]",
+            "bottom": [
+                "v. 背叛",
+                "\n妙记：背叛者就活该",
+                "被(be)踹(tray)."
+            ]
+        },
+        "brand": {
+            "phonetic": "brand [brænd]",
+            "bottom": [
+                "n. 品牌",
+                "\n妙记：他炫富也没用,",
+                "这个品牌我不(b)认(ran)得(d)."
+            ]
+        },
+        "vocal": {
+            "phonetic": "vocal [ˈvocal]",
+            "bottom": [
+                "adj. 嗓音的，发声的",
+                "\n妙记：哇(vo)靠(cal),",
+                "你的嗓音太好听了."
+            ]
+        },
+        "kettle": {
+            "phonetic": "kettle [ˈwɑːndər]",
+            "bottom": [
+                "n. 水壶；锅",
+                "\n妙记：水壶里的水,",
+                "开(ke)透(ttle)了."
+            ]
+        },
+        "famine": {
+            "phonetic": "famine [ˈfæmɪn]",
+            "bottom": [
+                "n. 饥荒",
+                "\n妙记：闹饥荒呢,",
+                "在发(fa)米(mine)."
+            ]
+        },
+        "anguish": {
+            "phonetic": "anguish [ˈæŋɡwɪʃ]",
+            "bottom": [
+                "n.  剧痛，极度痛苦",
+                "\n妙记：让俺(an)跪(gui)屎(sh),",
+                "太痛苦了."
+            ]
+        },
+        "truly": {
+            "phonetic": "truly [ˈtruːli]",
+            "bottom": [
+                "adv. 真实地",
+                "\n妙记：出(tru)力(ly),",
+                "就要真正地出."
+            ]
+        },
+        "damage": {
+            "phonetic": "damage [ˈdæmɪdʒ]",
+            "bottom": [
+                "v. 损坏，损失",
+                "\n妙记：大(da)妈(ma)放的歌(ge),",
+                "损害了我的耳朵"
+            ]
+        },
+
+        "liberty": {
+            "phonetic": "liberty [ˈlɪbərti]",
+            "bottom": [
+                "n.  自由，自由权",
+                "\n妙记：到了礼(li)拜(ber)天(ty),",
+                "我就自由了."
+            ]
+        },
+        "wander": {
+            "phonetic": "wander [ˈwɑːndər]",
+            "bottom": [
+                "n. 游荡，漫步",
+                "v. 漫游，游荡",
+                "\n妙记：来万(wan)达(der),",
+                "就是闲逛溜达."
+            ]
+        },
+        "pillow": {
+            "phonetic": "pillow [ˈpɪloʊ]",
+            "bottom": [
+                "n. 枕头",
+                "\n妙记：疲(pi)劳(llow)了,",
+                "就睡枕头吧."
+            ]
+        },
+        "schedule": {
+            "phonetic": "schedule [ˈskedʒuːl]",
+            "bottom": [
+                "n. 计划, 进度表",
+                "v. 安排，预定",
+                "\n妙记：是(s)车(che)堵(du)了(le),",
+                "才影响了原先的计划."
+            ]
+        },
+        "there you go": {
+            "phonetic": "there you go",
+            "bottom": [
+                "就是这样！"
+            ]
+        },
+        "what do you say": {
+            "phonetic": "what do you say",
+            "bottom": [
+                "你觉得怎么样"
+            ]
+        },
+        "what's going on": {
+            "phonetic": "what's going on",
+            "bottom": [
+                "怎么回事",
+                "最近怎么样"
+            ]
+        },
+        "watch your mouth": {
+            "phonetic": "watch your mouth",
+            "bottom": [
+                "说话注意点,",
+                "管好你的嘴"
+            ]
+        },
+        "the clock is ticking": {
+            "phonetic": "the clock is ticking",
+            "bottom": [
+                "岁月不等人"
+            ]
+        },
+        "why the long face": {
+            "phonetic": "why the long face",
+            "bottom": [
+                "怎么不开心呀？"
+            ]
+        },
+        "take your time": {
+            "phonetic": "take your time",
+            "bottom": [
+                "慢慢来"
+            ]
+        },
+        "grab a bite": {
+            "phonetic": "grab a bite",
+            "bottom": [
+                "吃点儿东西"
+            ]
+        },
+        "move mountains": {
+            "phonetic": "move mountains",
+            "bottom": [
+                "创造奇迹"
+            ]
+        },
+        "chill out": {
+            "phonetic": "chill out",
+            "bottom": [
+                "冷静一点"
+            ]
+        },
         "blast from the past": {
             "phonetic": "blast from the past",
             "bottom": [
                 "前尘往事"
+            ]
+        },
+        "things change": {
+            "phonetic": "things change",
+            "bottom": [
+                "世事变迁"
             ]
         },
         "cut it out": {
@@ -81,7 +302,16 @@
                 "n. 家庭教师,导师",
                 "v. 指导,辅导",
                 "\n妙记：导师操碎了心,",
-                "都变秃头了！"
+                "都变秃(tu)头(tor)了！"
+            ]
+        },
+        "shabby": {
+            "phonetic": "shabby [ˈʃæbi]",
+            "bottom": [
+                "adj. 破旧的, 卑鄙的",
+                "adj. 不讲理的",
+                "\n妙记：傻(sha)逼(bby)",
+                "往往是不讲理的！"
             ]
         },
         "fame": {

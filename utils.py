@@ -78,11 +78,11 @@ def combine_text_video_together(v_type,video_path, top_text, bottom_text1, botto
                                     font='C:/Windows/Fonts/simhei.ttf', size=(final_width, 320))
         bottom_text_clip = bottom_text_clip.set_position(('center', 1415)).set_duration(duration)
     else:
-        bottom_text1_clip = TextClip(bottom_text1, fontsize=80, color='black', stroke_color="white", stroke_width=1,
+        bottom_text1_clip = TextClip(bottom_text1, fontsize=50, color='black', stroke_color="white", stroke_width=1,
                                      font='C:/Windows/Fonts/micross.ttf', size=(final_width, 320))
         bottom_text1_clip = bottom_text1_clip.set_position(('center', 1300)).set_duration(duration)
 
-        bottom_text_clip = TextClip(bottom_text, fontsize=80, color='black', stroke_color="white", stroke_width=1,
+        bottom_text_clip = TextClip(bottom_text, fontsize=50, color='black', stroke_color="white", stroke_width=1,
                                     font='C:/Windows/Fonts/simhei.ttf', size=(final_width, 320))
         bottom_text_clip = bottom_text_clip.set_position(('center', 1375)).set_duration(duration)
 
